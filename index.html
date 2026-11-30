@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanen Louati · Data Scientist & AI Engineer</title>
+<meta name="description" content="Data Scientist & AI Engineer. Deployed ML projects: medical image segmentation, network intrusion detection, object detection, HPC monitoring, coastal flood modelling and LLM/RAG.">
+<meta property="og:title" content="Hanen Louati · Data Scientist & AI Engineer">
+<meta property="og:description" content="Machine learning from data to deployment: browser inference, REST APIs, Docker, CI and monitoring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230e7490'/><text x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'>HL</text></svg>">
+<style>
+  :root {
+    --bg: #f7f9fb; --surface: #ffffff; --surface-2: #eef3f6; --text: #0f1b24; --muted: #52616d;
+    --border: #dde5eb; --accent: #0e7490; --accent-2: #0891b2; --accent-soft: #e0f2f6; --warm: #c2410c;
+    --shadow: 0 1px 2px rgba(15,27,36,.04), 0 8px 24px rgba(15,27,36,.06);
+    --hero-grad: radial-gradient(1200px 500px at 85% -10%, #cdeef5 0%, transparent 60%), radial-gradient(900px 400px at -10% 10%, #e6f0ff 0%, transparent 55%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1217; --surface: #111b22; --surface-2: #16232c; --text: #e6eef3; --muted: #93a4b1;
+      --border: #22323d; --accent: #22b8cf; --accent-2: #67d4e4; --accent-soft: #0f2e36; --warm: #fb923c;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+      --hero-grad: radial-gradient(1200px 500px at 85% -10%, #0f3440 0%, transparent 60%), radial-gradient(900px 400px at -10% 10%, #12243a 0%, transparent 55%);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1217; --surface: #111b22; --surface-2: #16232c; --text: #e6eef3; --muted: #93a4b1;
+    --border: #22323d; --accent: #22b8cf; --accent-2: #67d4e4; --accent-soft: #0f2e36; --warm: #fb923c;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    --hero-grad: radial-gradient(1200px 500px at 85% -10%, #0f3440 0%, transparent 60%), radial-gradient(900px 400px at -10% 10%, #12243a 0%, transparent 55%);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  @media (max-width: 600px) { .wrap { padding: 0 16px; } }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(160%) blur(12px); -webkit-backdrop-filter: saturate(160%) blur(12px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--border); }
+  nav .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+  .logo span.mark { width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 13px; letter-spacing: .5px; }
+  nav .links { margin-left: auto; display: flex; gap: 22px; font-size: 14.5px; }
+  nav .links a { color: var(--muted); }
+  nav .links a:hover { color: var(--text); text-decoration: none; }
+  .theme-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 9px; width: 36px; height: 36px; cursor: pointer; font-size: 16px; }
+  @media (max-width: 760px) { nav .links { display: none; } .theme-btn { margin-left: auto; } }
+
+  /* hero */
+  header.hero { background: var(--hero-grad); padding: 84px 0 56px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 999px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
+  h1 { font-size: clamp(2.4rem, 5.5vw, 4rem); line-height: 1.05; letter-spacing: -0.03em; margin: 18px 0 10px; font-weight: 800; }
+  h1 .role { display: block; font-size: .5em; letter-spacing: -0.01em; color: var(--muted); font-weight: 600; margin-top: 10px; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin: 18px 0 28px; }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid var(--border); background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+  .btn:hover { text-decoration: none; border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn svg { width: 18px; height: 18px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 48px; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .stat b { display: block; font-size: 1.7rem; letter-spacing: -0.02em; line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 13.5px; }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  section { padding: 72px 0; }
+  section + section { border-top: 1px solid var(--border); }
+  .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 32px; flex-wrap: wrap; }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); letter-spacing: -0.02em; margin: 0; }
+  .sec-head p { color: var(--muted); margin: 6px 0 0; max-width: 560px; }
+
+  /* projects */
+  .project { display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); margin-bottom: 26px; }
+  .project.flip { grid-template-columns: 1fr 1.05fr; }
+  .project.flip .media { order: 2; }
+  @media (max-width: 900px) { .project, .project.flip { grid-template-columns: 1fr; padding: 20px; gap: 22px; } .project.flip .media { order: 0; } }
+  .media { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); }
+  .media img { width: 100%; height: auto; }
+  .media.pad { padding: 18px; }
+  .kicker { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+  .project h3 { font-size: 1.5rem; letter-spacing: -0.015em; margin: 6px 0 10px; line-height: 1.25; }
+  .project p { color: var(--muted); margin: 0 0 16px; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+  .metric { background: var(--surface-2); border-radius: 12px; padding: 12px; }
+  .metric b { display: block; font-size: 1.35rem; letter-spacing: -0.02em; color: var(--text); }
+  .metric span { font-size: 12.5px; color: var(--muted); line-height: 1.3; display: block; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; }
+  .tag { font-size: 12.5px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .links-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links-row a { font-size: 14px; font-weight: 600; padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border); color: var(--text); background: var(--bg); }
+  .links-row a:hover { border-color: var(--accent); text-decoration: none; }
+  .links-row a.live { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .status { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-left: 8px; vertical-align: middle; background: #fff4e5; color: #9a4b00; }
+  :root[data-theme="dark"] .status { background: #3a2410; color: #fdba74; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .status { background: #3a2410; color: #fdba74; } }
+  ul.points { margin: 0 0 14px; padding-left: 18px; color: var(--muted); }
+  ul.points li { margin: 4px 0; }
+  ul.points b { color: var(--text); font-weight: 600; }
+
+  /* f1 bars */
+  .bars { display: grid; gap: 9px; font-size: 13.5px; }
+  .bar { display: grid; grid-template-columns: 128px 1fr 46px; align-items: center; gap: 10px; }
+  .bar .track { height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .bar .fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; }
+  .bar .fill.low { background: linear-gradient(90deg, var(--warm), #f59e0b); }
+  .bar span:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .chart-title { font-weight: 600; font-size: 14px; margin-bottom: 12px; }
+  .chart-note { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+
+  /* deploy strip */
+  .deploy { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .deploy div { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
+  .deploy .ic { font-size: 22px; }
+  .deploy b { display: block; margin: 8px 0 4px; }
+  .deploy span { font-size: 13.5px; color: var(--muted); }
+  @media (max-width: 900px) { .deploy { grid-template-columns: repeat(2, 1fr); } }
+
+  /* pub + exp */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: var(--shadow); }
+  .card h3 { margin: 4px 0 8px; font-size: 1.15rem; }
+  .card p { color: var(--muted); margin: 0 0 10px; }
+  .timeline { display: grid; gap: 18px; }
+  .tl { border-left: 2px solid var(--border); padding-left: 16px; position: relative; }
+  .tl::before { content: ""; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .tl b { display: block; }
+  .tl small { color: var(--accent); font-weight: 600; }
+  .tl p { color: var(--muted); margin: 4px 0 0; font-size: 15px; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .skills { grid-template-columns: 1fr; } }
+  .skills h4 { margin: 0 0 10px; font-size: 15px; }
+
+  /* contact */
+  .contact { text-align: center; background: var(--hero-grad); }
+  .contact h2 { margin-bottom: 10px; }
+  .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 24px; }
+  .contact .cta { justify-content: center; }
+  footer { padding: 26px 0 40px; color: var(--muted); font-size: 13.5px; text-align: center; }
+
+  /* never let grid children push the page wider than the screen */
+  body { overflow-x: hidden; }
+  .project > *, .two > *, .skills > *, .deploy > *, .stats > *, .metrics > * { min-width: 0; }
+  @media (max-width: 900px) { .project, .project.flip { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) {
+    header.hero { padding: 48px 0 36px; }
+    .lead { font-size: 1.02rem; }
+    .metrics { gap: 8px; }
+    .metric { padding: 10px; }
+    .metric b { font-size: 1.1rem; }
+    .bar { grid-template-columns: 104px minmax(0, 1fr) 40px; font-size: 12.5px; }
+    .deploy { grid-template-columns: minmax(0, 1fr); }
+    section { padding: 52px 0; }
+    .kicker { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark">HL</span>Hanen Louati</a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#deployment">Deployment</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Open to roles in Paris · Munich · Dubai</span>
+    <h1>Hanen Louati<span class="role">Data Scientist &amp; AI Engineer</span></h1>
+    <p class="lead">I build machine-learning systems <strong>from raw data to production</strong>: deep learning for medical images, intrusion detection for networks, geospatial models for climate risk. I care about <strong>honest evaluation</strong> (no data leakage) and <strong>real deployment</strong>: browser inference, REST APIs, Docker, CI and monitoring.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See projects</a>
+      <a class="btn" href="https://github.com/Hanenlouati" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a>
+      <a class="btn" href="mailto:louatihanen3@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>end-to-end projects</span></div>
+      <div class="stat"><b>5</b><span>deployment styles</span></div>
+      <div class="stat"><b>IEEE</b><span>IWCMC 2025 paper</span></div>
+      <div class="stat"><b>2</b><span>tools used in production at CMCC</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>Projects</h2><p>Each one is deployed or reproducible, with the code, the evaluation and the decisions explained.</p></div>
+    </div>
+
+    <!-- 1. Breast -->
+    <article class="project">
+      <div class="media"><img src="assets/breast.jpg" alt="Ultrasound images with true and predicted tumor masks" loading="lazy"></div>
+      <div>
+        <div class="kicker">Deep learning · Medical imaging · Segmentation</div>
+        <h3>Breast ultrasound tumor segmentation</h3>
+        <p>A U-Net outlines breast tumors pixel by pixel. Trained on 1,875 expert-annotated images from 1,064 patients, with a <b>patient-level split</b> so the test set contains only patients the model never saw.</p>
+        <div class="metrics">
+          <div class="metric"><b>0.87</b><span>Dice on 160 unseen patients</span></div>
+          <div class="metric"><b>&lt;100 ms</b><span>inference in the browser</span></div>
+          <div class="metric"><b>$0</b><span>serving cost, images stay private</span></div>
+        </div>
+        <div class="tags"><span class="tag">TensorFlow / Keras</span><span class="tag">U-Net</span><span class="tag">Dice + BCE loss</span><span class="tag">ONNX</span><span class="tag">ONNX Runtime Web</span><span class="tag">Gradio</span><span class="tag">Docker</span></div>
+        <div class="links-row">
+          <a class="live" href="https://huggingface.co/spaces/hanenlouati/breast-ultrasound-unet" target="_blank" rel="noopener">Live demo ↗</a>
+          <a href="https://github.com/Hanenlouati/breast-ultrasound-unet" target="_blank" rel="noopener">Code</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. NIDS -->
+    <article class="project flip">
+      <div class="media pad">
+        <div class="chart-title">F1 score per class, 283,050 unseen flows</div>
+        <div class="bars" id="f1bars"></div>
+        <div class="chart-note">PortScan is the hardest class once duplicate flows are removed: the remaining scans look like short benign connections.</div>
+      </div>
+      <div>
+        <div class="kicker">Machine learning · Cybersecurity · REST API</div>
+        <h3>Network intrusion detection</h3>
+        <p>Detects 14 attack types (DoS, DDoS, port scans, brute force, web attacks, botnets) from network-flow statistics. Based on my <b>IEEE IWCMC 2025</b> paper, rewritten with a leak-free pipeline after I found that <b>half of the dataset was duplicate flows</b>.</p>
+        <div class="metrics">
+          <div class="metric"><b>99.7%</b><span>accuracy on unseen flows</span></div>
+          <div class="metric"><b>0.935</b><span>macro-F1, 15 classes</span></div>
+          <div class="metric"><b>1.4 M</b><span>unique flows for training</span></div>
+        </div>
+        <div class="tags"><span class="tag">XGBoost</span><span class="tag">Random Forest</span><span class="tag">SMOTE</span><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">Render</span><span class="tag">pytest</span><span class="tag">GitHub Actions</span></div>
+        <div class="links-row">
+          <a class="live" href="https://network-intrusion-detection-api.onrender.com/docs" target="_blank" rel="noopener">REST API ↗</a>
+          <a href="https://huggingface.co/spaces/hanenlouati/network-intrusion-detection" target="_blank" rel="noopener">Visual demo ↗</a>
+          <a href="https://github.com/Hanenlouati/network-intrusion-detection" target="_blank" rel="noopener">Code</a>
+          <a href="https://ieeexplore.ieee.org/document/11059683" target="_blank" rel="noopener">Paper</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Waste -->
+    <article class="project">
+      <div class="media"><img src="assets/waste.jpg" alt="Bottles annotated with glass and metal bounding boxes" loading="lazy"></div>
+      <div>
+        <div class="kicker">Computer vision · Object detection</div>
+        <h3>Waste detection for recycling <span class="status">Training</span></h3>
+        <p>A YOLO11 detector finds each waste item in a photo and sorts it into <b>biodegradable, cardboard, glass, metal, paper or plastic</b>. Fine-tuned from COCO weights on ~10,500 images and 74,000 labelled objects, re-split so every class is fairly represented in testing.</p>
+        <div class="metrics">
+          <div class="metric"><b>6</b><span>waste classes</span></div>
+          <div class="metric"><b>74 k</b><span>labelled objects</span></div>
+          <div class="metric"><b>Soon</b><span>test mAP and live camera demo</span></div>
+        </div>
+        <div class="tags"><span class="tag">YOLO11 (Ultralytics)</span><span class="tag">PyTorch</span><span class="tag">Apple MPS GPU</span><span class="tag">ONNX</span><span class="tag">ONNX Runtime Web</span></div>
+        <div class="links-row"><a href="https://github.com/Hanenlouati" target="_blank" rel="noopener">Code (coming)</a></div>
+      </div>
+    </article>
+
+    <!-- 4. Coastal -->
+    <article class="project flip">
+      <div class="media"><img src="assets/coastal.jpg" alt="Map of flood depth along the Lecce coast for a 100-year storm in 2080" loading="lazy"></div>
+      <div>
+        <div class="kicker">Geospatial modelling · Climate risk</div>
+        <h3>Coastal flooding under sea-level rise</h3>
+        <p>Flood extent and depth on a 1 m terrain model of the Lecce coast (Italy), for mean and extreme sea levels, two climate scenarios, 2020–2080, with and without land subsidence. Water spreads from the shoreline through a slope and land-cover friction surface, not a simple "bathtub".</p>
+        <div class="metrics">
+          <div class="metric"><b>3.7 → 4.5</b><span>km² flooded by a 100-year storm, 2020 → 2080</span></div>
+          <div class="metric"><b>×5–10</b><span>permanent flooding when subsidence is included</span></div>
+          <div class="metric"><b>96 M</b><span>pixels per scenario map</span></div>
+        </div>
+        <div class="tags"><span class="tag">GRASS GIS</span><span class="tag">Bash</span><span class="tag">Python</span><span class="tag">rasterio</span><span class="tag">geopandas</span><span class="tag">matplotlib</span></div>
+        <div class="links-row"><a href="https://github.com/Hanenlouati/coastal-flooding" target="_blank" rel="noopener">Code &amp; results</a></div>
+      </div>
+    </article>
+
+    <!-- 5. HPC -->
+    <article class="project">
+      <div class="media"><img src="assets/hpc.jpg" alt="Grafana dashboard with job, queue and node panels" loading="lazy"></div>
+      <div>
+        <div class="kicker">Data engineering · Observability · MLOps</div>
+        <h3>HPC cluster monitoring dashboard</h3>
+        <p>Real-time and historical view of an IBM Spectrum LSF cluster: jobs, queues, nodes, storage quotas and job efficiency. Bash collectors push metrics to Prometheus; Grafana turns them into a health dashboard. <b>Used in production</b> by a research group at CMCC.</p>
+        <ul class="points">
+          <li><b>9 collectors</b>, one shared push helper, no secrets in code</li>
+          <li><b>Docker Compose demo</b> runs the real collectors against a simulated cluster</li>
+        </ul>
+        <div class="tags"><span class="tag">Prometheus</span><span class="tag">Pushgateway</span><span class="tag">PromQL</span><span class="tag">Grafana</span><span class="tag">Bash</span><span class="tag">LSF</span><span class="tag">Docker Compose</span></div>
+        <div class="links-row"><a href="https://github.com/Hanenlouati/hpc-cluster-monitoring" target="_blank" rel="noopener">Code &amp; demo</a></div>
+      </div>
+    </article>
+
+    <!-- 6. LLM -->
+    <article class="project flip">
+      <div class="media pad">
+        <svg viewBox="0 0 520 260" role="img" aria-label="RAG pipeline: documents to chunks to search to LLM to cited answer" style="width:100%;height:auto">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+          <g font-family="Inter, sans-serif" font-size="13" fill="var(--text)" style="color:var(--muted)">
+            <rect x="10" y="20" width="140" height="56" rx="12" fill="var(--surface)" stroke="var(--border)"/><text x="80" y="44" text-anchor="middle" font-weight="600">IPCC &amp; Copernicus</text><text x="80" y="62" text-anchor="middle" fill="var(--muted)" font-size="12">climate reports</text>
+            <rect x="190" y="20" width="140" height="56" rx="12" fill="var(--surface)" stroke="var(--border)"/><text x="260" y="44" text-anchor="middle" font-weight="600">Chunks</text><text x="260" y="62" text-anchor="middle" fill="var(--muted)" font-size="12">+ embeddings</text>
+            <rect x="370" y="20" width="140" height="56" rx="12" fill="var(--surface)" stroke="var(--border)"/><text x="440" y="44" text-anchor="middle" font-weight="600">Hybrid search</text><text x="440" y="62" text-anchor="middle" fill="var(--muted)" font-size="12">keyword + vector</text>
+            <rect x="370" y="150" width="140" height="56" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="440" y="174" text-anchor="middle" font-weight="600">LLM</text><text x="440" y="192" text-anchor="middle" fill="var(--muted)" font-size="12">answers from context</text>
+            <rect x="190" y="150" width="140" height="56" rx="12" fill="var(--surface)" stroke="var(--border)"/><text x="260" y="174" text-anchor="middle" font-weight="600">Cited answer</text><text x="260" y="192" text-anchor="middle" fill="var(--muted)" font-size="12">with sources</text>
+            <rect x="10" y="150" width="140" height="56" rx="12" fill="var(--surface)" stroke="var(--border)"/><text x="80" y="174" text-anchor="middle" font-weight="600">Evaluation</text><text x="80" y="192" text-anchor="middle" fill="var(--muted)" font-size="12">+ monitoring</text>
+            <g stroke="currentColor" stroke-width="1.6" fill="none">
+              <path d="M150 48H184" marker-end="url(#ar)"/><path d="M330 48H364" marker-end="url(#ar)"/><path d="M440 76V144" marker-end="url(#ar)"/>
+              <path d="M370 178H336" marker-end="url(#ar)"/><path d="M190 178H156" marker-end="url(#ar)"/>
+            </g>
+            <text x="260" y="240" text-anchor="middle" fill="var(--muted)" font-size="12">"How much will Mediterranean sea level rise by 2100 under SSP5-8.5?"</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="kicker">LLM · RAG · Evaluation</div>
+        <h3>Coastal climate-risk assistant <span class="status">In progress</span></h3>
+        <p>A retrieval-augmented assistant that answers questions on sea-level rise and coastal flooding <b>with citations</b>, grounded in public IPCC and Copernicus reports and in my own flood-modelling results. Built step by step with hybrid search, retrieval evaluation, LLM-as-a-judge and a monitoring dashboard.</p>
+        <div class="tags"><span class="tag">OpenAI API</span><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">Vector search</span><span class="tag">LLM evaluation</span><span class="tag">Streamlit</span><span class="tag">Grafana</span></div>
+        <div class="links-row"><a href="https://github.com/Hanenlouati" target="_blank" rel="noopener">Follow on GitHub</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="deployment">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Five ways to ship a model</h2><p>Different problems need different serving strategies. Each project uses the one that fits.</p></div></div>
+    <div class="deploy">
+      <div><span class="ic">🌐</span><b>In the browser</b><span>ONNX Runtime Web on Hugging Face: no server, private, free.</span></div>
+      <div><span class="ic">⚡</span><b>REST API</b><span>FastAPI in Docker on Render, with input validation and docs.</span></div>
+      <div><span class="ic">✅</span><b>CI pipeline</b><span>GitHub Actions: tests, image build and container smoke test.</span></div>
+      <div><span class="ic">📊</span><b>Monitoring stack</b><span>Prometheus, Pushgateway and Grafana with Docker Compose.</span></div>
+      <div><span class="ic">💬</span><b>LLM app</b><span>Streamlit chat with feedback and usage dashboard (in progress).</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Research &amp; experience</h2></div></div>
+    <div class="two">
+      <div class="card">
+        <div class="kicker">Publication</div>
+        <h3>Enhancing Network Security: Machine Learning Meets Anomaly Detection</h3>
+        <p><b>H. Louati</b>, Y. Al Mtawa · IEEE International Wireless Communications and Mobile Computing Conference (<b>IWCMC 2025</b>)</p>
+        <p>Supervised detection of network attacks on flow data; tree ensembles and voting classifiers give the best results.</p>
+        <div class="links-row"><a href="https://ieeexplore.ieee.org/document/11059683" target="_blank" rel="noopener">IEEE Xplore ↗</a><a href="https://github.com/Hanenlouati/network-intrusion-detection" target="_blank" rel="noopener">Reproducible code</a></div>
+      </div>
+      <div class="card">
+        <div class="kicker">Experience</div>
+        <div class="timeline" style="margin-top:12px">
+          <div class="tl"><small>CMCC · Euro-Mediterranean Center on Climate Change</small><b>Climate risk modelling &amp; HPC operations</b><p>Coastal flood modelling under sea-level rise (GRASS GIS, Python); built and ran the research group's HPC monitoring dashboard (Prometheus, Grafana).</p></div>
+          <div class="tl"><small>University of Winnipeg · Mitacs Globalink</small><b>Research intern, machine learning for network security</b><p>Intrusion detection on network-flow data, leading to the IEEE IWCMC 2025 paper.</p></div>
+          <div class="tl"><small>Continuous learning</small><b>DeepLearning.AI Deep Learning Specialization · DataTalks.Club LLM Zoomcamp</b><p>CNNs, U-Net, sequence models, transformers (Hugging Face); RAG, vector search and LLM evaluation.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Skills</h2></div></div>
+    <div class="skills">
+      <div class="card"><h4>Machine learning</h4><div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">TensorFlow / Keras</span><span class="tag">PyTorch</span><span class="tag">YOLO</span><span class="tag">Hugging Face</span><span class="tag">pandas</span><span class="tag">NumPy</span></div></div>
+      <div class="card"><h4>LLM &amp; data</h4><div class="tags"><span class="tag">RAG</span><span class="tag">OpenAI API</span><span class="tag">Embeddings</span><span class="tag">Vector search</span><span class="tag">SQL</span><span class="tag">rasterio</span><span class="tag">geopandas</span><span class="tag">GRASS GIS</span></div></div>
+      <div class="card"><h4>Deployment &amp; MLOps</h4><div class="tags"><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">ONNX</span><span class="tag">GitHub Actions</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Linux / HPC</span><span class="tag">Git</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I'm looking for Data Scientist and AI Engineer roles in <b>Paris, Munich or Dubai</b>, building ML and LLM systems end to end.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:louatihanen3@gmail.com">louatihanen3@gmail.com</a>
+      <a class="btn" href="https://github.com/Hanenlouati" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Hanen Louati · Built with plain HTML &amp; CSS, hosted on GitHub Pages</footer>
+
+<script>
+  // per-class F1 on the 283,050-flow hold-out (results/deploy_holdout.json)
+  const f1 = [["DDoS",1.000],["DoS Hulk",1.000],["SSH-Patator",1.000],["Bot",1.000],["FTP-Patator",0.999],["BENIGN",0.998],["DoS GoldenEye",0.996],["DoS slowloris",0.996],["DoS Slowhttptest",0.975],["Web Brute Force",0.935],["PortScan",0.743]];
+  document.getElementById("f1bars").innerHTML = f1.map(([n, v]) =>
+    `<div class="bar"><span>${n}</span><div class="track"><div class="fill${v < 0.9 ? " low" : ""}" style="width:${v * 100}%"></div></div><span>${v.toFixed(3)}</span></div>`).join("");
+
+  // theme toggle (remembered per visitor)
+  const root = document.documentElement, btn = document.getElementById("themeBtn");
+  try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  btn.addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+  });
+</script>
+</body>
+</html>
