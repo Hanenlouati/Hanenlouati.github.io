@@ -259,15 +259,18 @@
       <div class="media"><img src="assets/waste.jpg" alt="Bottles annotated with glass and metal bounding boxes" loading="lazy"></div>
       <div>
         <div class="kicker">Computer vision · Object detection</div>
-        <h3>Waste detection for recycling <span class="status">Training</span></h3>
-        <p>A YOLO11 detector finds each waste item in a photo and sorts it into <b>biodegradable, cardboard, glass, metal, paper or plastic</b>. Fine-tuned from COCO weights on ~10,500 images and 74,000 labelled objects, re-split so every class is fairly represented in testing.</p>
+        <h3>Waste detection for recycling</h3>
+        <p>A YOLO11 detector finds each waste item in a photo and sorts it into <b>biodegradable, cardboard, glass, metal, paper or plastic</b>. Fine-tuned from COCO weights on ~10,500 images and 74,000 labelled objects, re-split so every class is fairly represented in testing. I audited the data for label errors and train/test leakage, then compared four models: a bigger network or higher resolution gained under 1 point, so I deployed the <b>2.3× faster</b> one. Runs in your browser, on a photo or the live camera.</p>
         <div class="metrics">
-          <div class="metric"><b>6</b><span>waste classes</span></div>
-          <div class="metric"><b>74 k</b><span>labelled objects</span></div>
-          <div class="metric"><b>Soon</b><span>test mAP and live camera demo</span></div>
+          <div class="metric"><b>0.66</b><span>test mAP50, 11,000 unseen objects</span></div>
+          <div class="metric"><b>0.74</b><span>precision, 6 classes</span></div>
+          <div class="metric"><b>~200 ms</b><span>per photo, in the browser</span></div>
         </div>
-        <div class="tags"><span class="tag">YOLO11 (Ultralytics)</span><span class="tag">PyTorch</span><span class="tag">Apple MPS GPU</span><span class="tag">ONNX</span><span class="tag">ONNX Runtime Web</span></div>
-        <div class="links-row"><a href="https://github.com/Hanenlouati" target="_blank" rel="noopener">Code (coming)</a></div>
+        <div class="tags"><span class="tag">YOLO11 (Ultralytics)</span><span class="tag">PyTorch</span><span class="tag">Apple MPS GPU</span><span class="tag">ONNX</span><span class="tag">ONNX Runtime Web</span><span class="tag">FastAPI</span><span class="tag">Docker</span></div>
+        <div class="links-row">
+          <a class="live" href="https://huggingface.co/spaces/hanenlouati/waste-classifier" target="_blank" rel="noopener">Live demo ↗</a>
+          <a href="https://github.com/Hanenlouati/waste-classifier" target="_blank" rel="noopener">Code</a>
+        </div>
       </div>
     </article>
 
