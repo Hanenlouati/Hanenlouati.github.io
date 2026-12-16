@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hanen Louati · Data Scientist & AI Engineer</title>
-<meta name="description" content="Data Scientist & AI Engineer. Deployed ML projects: medical image segmentation, network intrusion detection, object detection, HPC monitoring, coastal flood modelling and LLM/RAG.">
+<meta name="description" content="Data Scientist & AI Engineer. Deployed ML projects: medical image segmentation, network intrusion detection, object detection, HPC monitoring, coastal flood modelling, LLM/RAG and search ranking.">
 <meta property="og:title" content="Hanen Louati · Data Scientist & AI Engineer">
 <meta property="og:description" content="Machine learning from data to deployment: browser inference, REST APIs, Docker, CI and monitoring.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -193,7 +193,7 @@
       <a class="btn" href="mailto:louatihanen3@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>6</b><span>end-to-end projects</span></div>
+      <div class="stat"><b>7</b><span>end-to-end projects</span></div>
       <div class="stat"><b>5</b><span>deployment styles</span></div>
       <div class="stat"><b>IEEE</b><span>IWCMC 2025 paper</span></div>
       <div class="stat"><b>2</b><span>tools used in production at CMCC</span></div>
@@ -343,6 +343,27 @@
         </div>
       </div>
     </article>
+
+    <!-- 7. Search -->
+    <article class="project">
+      <div class="media pad">
+        <div class="chart-title">nDCG@10 per stage, 300 held-out queries</div>
+        <div class="bars" id="ndcgbars"></div>
+        <div class="chart-note">The off-the-shelf cross-encoder made results worse on scientific claims, so the shipped stage is LambdaMART without it: best quality at 9 ms per query.</div>
+      </div>
+      <div>
+        <div class="kicker">Information retrieval · Learning to rank · Evaluation</div>
+        <h3>Search engine for AI agents</h3>
+        <p>A search API that agents and RAG systems call to find the best documents, returned as structured JSON (FastAPI or an MCP tool). Five ranking stages, each measured on <b>held-out queries</b> with confidence intervals, latency and cost per query: BM25, dense vectors in Qdrant, hybrid fusion, a cross-encoder and a <b>LightGBM LambdaMART</b> model. Every setting was chosen on a validation split. A data check found <b>66 of the 300 test queries</b> had near-duplicate twins in training, so results are also reported without them.</p>
+        <div class="metrics">
+          <div class="metric"><b>0.752</b><span>nDCG@10 (BM25 alone: 0.667)</span></div>
+          <div class="metric"><b>9 ms</b><span>p50 latency per query, CPU</span></div>
+          <div class="metric"><b>97%</b><span>relevant docs in the top 100</span></div>
+        </div>
+        <div class="tags"><span class="tag">BM25</span><span class="tag">Qdrant</span><span class="tag">bge-small embeddings</span><span class="tag">Cross-encoder</span><span class="tag">LightGBM LambdaMART</span><span class="tag">Bootstrap CIs</span><span class="tag">FastAPI</span><span class="tag">MCP</span><span class="tag">Docker</span><span class="tag">GitHub Actions eval gate</span></div>
+        <div class="links-row"><a href="https://github.com/Hanenlouati/agent-search-engine" target="_blank" rel="noopener">Code &amp; results</a></div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -412,6 +433,11 @@
   const f1 = [["DDoS",1.000],["DoS Hulk",1.000],["SSH-Patator",1.000],["Bot",1.000],["FTP-Patator",0.999],["BENIGN",0.998],["DoS GoldenEye",0.996],["DoS slowloris",0.996],["DoS Slowhttptest",0.975],["Web Brute Force",0.935],["PortScan",0.743]];
   document.getElementById("f1bars").innerHTML = f1.map(([n, v]) =>
     `<div class="bar"><span>${n}</span><div class="track"><div class="fill${v < 0.9 ? " low" : ""}" style="width:${v * 100}%"></div></div><span>${v.toFixed(3)}</span></div>`).join("");
+
+  // nDCG@10 per ranking stage on the 300 held-out SciFact queries (agent-search-engine results/results.json)
+  const nd = [["BM25",0.667],["Dense",0.721],["Hybrid",0.741],["+ Cross-encoder",0.713],["+ LambdaMART",0.752]];
+  document.getElementById("ndcgbars").innerHTML = nd.map(([n, v]) =>
+    `<div class="bar"><span>${n}</span><div class="track"><div class="fill${n.includes("Cross") ? " low" : ""}" style="width:${v * 100}%"></div></div><span>${v.toFixed(3)}</span></div>`).join("");
 
   // theme toggle (remembered per visitor)
   const root = document.documentElement, btn = document.getElementById("themeBtn");
