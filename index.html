@@ -336,7 +336,13 @@
           <div class="metric"><b>$0.001</b><span>per answer</span></div>
         </div>
         <p>Deployed on <b>AWS with Terraform</b> and CI/CD through GitHub OIDC, with an LLM evaluation gate on every push, Docker Compose and Kubernetes, an MCP server, and Langfuse tracing with user feedback.</p>
-        <div class="tags"><span class="tag">Claude API</span><span class="tag">Tool calling</span><span class="tag">RAG</span><span class="tag">Qdrant</span><span class="tag">Hyperopt</span><span class="tag">LLM-as-a-judge</span><span class="tag">FastAPI</span><span class="tag">MCP</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform (AWS)</span><span class="tag">Langfuse</span><span class="tag">MLflow</span></div>
+        <p><b>Implicit-feedback classifier.</b> Few users click 👍/👎, but many react in their next message (they rephrase, say “that’s wrong”, or say thanks). A small classic-ML model (sentence embeddings + the previous question → logistic regression, no LLM call) reads that message and scores the previous answer in Langfuse. The same method reaches 87% on the SST-2 sentiment benchmark; tested on real chatbot users, the hand-written training data did not transfer, so I added real data and conversation context: 30% → 61% accuracy on held-out real messages (constant guess 38%), rephrase detection 2% → 42%. An LSTM, with an L2 / dropout / early-stopping / augmentation study, did worse on this little data.</p>
+        <div class="metrics">
+          <div class="metric"><b>87%</b><span>on the SST-2 benchmark</span></div>
+          <div class="metric"><b>30% → 61%</b><span>on real user messages</span></div>
+          <div class="metric"><b>89%</b><span>sentiment on real users</span></div>
+        </div>
+        <div class="tags"><span class="tag">Claude API</span><span class="tag">Tool calling</span><span class="tag">RAG</span><span class="tag">Qdrant</span><span class="tag">Hyperopt</span><span class="tag">LLM-as-a-judge</span><span class="tag">FastAPI</span><span class="tag">MCP</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform (AWS)</span><span class="tag">Langfuse</span><span class="tag">MLflow</span><span class="tag">scikit-learn</span><span class="tag">PyTorch (LSTM)</span></div>
         <div class="links-row">
           <a class="live" href="http://16.16.216.157" target="_blank" rel="noopener">Live demo ↗</a>
           <a href="https://github.com/Hanenlouati/coastal-risk-assistant" target="_blank" rel="noopener">Code</a>
